@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-shm
+*.db-wal
+__pycache__/
+*.pyc
+.env
+.DS_Store
+docs/student-proof*.png

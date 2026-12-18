@@ -1,0 +1,7 @@
+{
+  "name": "tasklens-aiui",
+  "version": "1.0.0",
+  "description": "TaskLens AIUI Studio agent for Rokid AI Glasses",
+  "main": "app.js",
+  "dependencies": {}
+}

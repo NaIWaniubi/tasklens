@@ -1,0 +1,14 @@
+{
+  "name": "@tasklens/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TaskLens autonomous planning core (world/skills/planner/session/agent + held-out benchmark)",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "node --check src/index.js && node --check src/tasks.js && node --check src/world.js && node --check src/skills.js && node --check src/planner.js && node --check src/session.js && node --check src/agent.js && node --check src/benchmark.js && node --check src/notepad.js && node --check src/metrics.js",
+    "build": "node scripts/build.mjs",
+    "bench": "node src/benchmark.js"
+  }
+}

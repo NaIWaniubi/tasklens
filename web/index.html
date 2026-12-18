@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskLens · 现实任务副驾驶</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">T</div>
+        <div>
+          <div class="brand-name">TaskLens</div>
+          <div class="brand-sub">REAL-WORLD TASK COPILOT</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="api-status" id="apiStatus"><span class="dot"></span><span id="apiStatusText">连接中</span></div>
+        <button class="ghost" data-action="refresh">刷新</button>
+        <button class="primary" data-action="demo">▶ 一键演示</button>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="指标看板">
+      <article class="metric-card">
+        <div class="metric-label">任务完成率</div>
+        <div class="metric-value" id="metricCompletion">--<small>%</small></div>
+        <div class="metric-foot" id="metricRuns">0 runs</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">步骤准确率</div>
+        <div class="metric-value" id="metricAccuracy">--<small>%</small></div>
+        <div class="metric-foot" id="metricSteps">0 steps</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">平均耗时</div>
+        <div class="metric-value" id="metricDuration">--<small>s</small></div>
+        <div class="metric-foot">completed runs</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">平均提示</div>
+        <div class="metric-value" id="metricPrompts">--<small>次</small></div>
+        <div class="metric-foot">per run</div>
+      </article>
+    </section>
+
+    <main class="workspace">
+      <aside class="panel sidebar">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">TASK LIBRARY</div>
+            <h2>任务库</h2>
+          </div>
+          <span class="count-badge" id="taskCount">3</span>
+        </div>
+        <div class="task-list" id="taskList"></div>
+
+        <div class="divider"></div>
+        <div class="panel-heading compact">
+          <div>
+            <div class="eyebrow">RUN HISTORY</div>
+            <h3>最近任务</h3>
+          </div>
+        </div>
+        <div class="run-list" id="runList"></div>
+      </aside>
+
+      <section class="panel stage-panel">
+        <div class="stage-topline">
+          <div>
+            <div class="eyebrow">GLASSES VIEW / A2UI</div>
+            <h2 id="stageTitle">选择一个任务开始</h2>
+          </div>
+          <div class="stage-status" id="stageStatus">IDLE</div>
+        </div>
+
+        <div class="glasses-frame">
+          <div class="glasses-camera"></div>
+          <div class="glasses-screen">
+            <div class="a2ui-card" id="a2uiCard">
+              <div class="a2ui-kicker" id="a2uiKicker">TASKLENS READY</div>
+              <h1 id="a2uiTitle">让现实任务变得可完成</h1>
+              <p id="a2uiInstruction">从左侧选择任务，眼镜会识别当前步骤、给出 A2UI 操作卡，并在你完成后验证。</p>
+              <div class="a2ui-progress" id="a2uiProgress"><span></span></div>
+              <div class="a2ui-meta">
+                <span id="a2uiStep">STEP --</span>
+                <span id="a2uiConfidence">CONFIDENCE --</span>
+              </div>
+            </div>
+          </div>
+          <div class="glasses-temple left"></div>
+          <div class="glasses-temple right"></div>
+        </div>
+
+        <div class="stage-controls">
+          <button class="primary" data-action="confirm" id="confirmBtn">✓ 确认完成</button>
+          <button data-action="observe">◉ 模拟观察</button>
+          <button data-action="error">↺ 我操作错了</button>
+          <button data-action="skip">⏭ 跳过</button>
+          <button class="ghost" data-action="reset">重置</button>
+        </div>
+
+        <div class="evidence-strip" id="evidenceStrip"></div>
+      </section>
+
+      <aside class="panel inspector">
+        <div class="tabs">
+          <button class="tab active" data-tab="evidence">证据链</button>
+          <button class="tab" data-tab="notes">记事本</button>
+        </div>
+
+        <div class="tab-content" id="evidenceTab">
+          <div class="inspector-head">
+            <div>
+              <div class="eyebrow">LIVE EVENT STREAM</div>
+              <h3>实时事件</h3>
+            </div>
+            <span class="live-badge"><span class="dot"></span>LIVE</span>
+          </div>
+          <div class="event-list" id="eventList"></div>
+        </div>
+
+        <div class="tab-content hidden" id="notesTab">
+          <div class="inspector-head">
+            <div>
+              <div class="eyebrow">MEMORY</div>
+              <h3>任务记忆</h3>
+            </div>
+          </div>
+          <div class="search-box">
+            <input id="noteSearch" placeholder="搜索记事…" />
+            <button data-action="search-notes">搜索</button>
+          </div>
+          <div class="todo-list" id="todoList"></div>
+          <div class="note-list" id="noteList"></div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="console panel">
+      <div class="console-title">
+        <div class="eyebrow">DEMO CONSOLE</div>
+        <h3>演示控制台</h3>
+      </div>
+      <div class="voice-console">
+        <span class="voice-icon">🎙</span>
+        <input id="voiceInput" placeholder="例如：确认完成 / 我装反了 / 记一下明天交报告" />
+        <button class="primary" data-action="voice">发送</button>
+      </div>
+      <div class="console-actions">
+        <label class="upload-button">
+          上传二维码照片
+          <input type="file" id="visionUpload" accept="image/*" hidden />
+        </label>
+        <button data-action="inject-error">注入错误</button>
+        <button data-action="add-note">添加记事</button>
+        <button class="ghost" data-action="clear-log">清空日志</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>TaskLens · AIUI Studio Agent · SQLite Evidence Chain</span>
+      <span id="mockBadge" class="mock-badge hidden">MOCK MODE</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

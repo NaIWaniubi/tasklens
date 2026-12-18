@@ -1,0 +1,14 @@
+{
+  "name": "@tasklens/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TaskLens native Node HTTP + SQLite server",
+  "main": "src/index.mjs",
+  "scripts": {
+    "dev": "node --watch src/cli.mjs",
+    "start": "node src/cli.mjs",
+    "test": "node --test",
+    "typecheck": "node --check src/index.mjs && node --check src/db.mjs"
+  }
+}
